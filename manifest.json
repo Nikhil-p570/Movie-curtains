@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "Movie Curtain",
+  "version": "1.0",
+  "description": "Overlay resizable black curtains to focus on video content.",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon_fixed.png",
+      "32": "icon_fixed.png",
+      "48": "icon_fixed.png",
+      "128": "icon_fixed.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["styles.css"]
+    }
+  ],
+  "icons": {
+    "16": "icon_fixed.png",
+    "32": "icon_fixed.png",
+    "48": "icon_fixed.png",
+    "128": "icon_fixed.png"
+  },
+  "commands": {
+    "toggle-curtains": {
+      "suggested_key": {
+        "default": "Alt+C"
+      },
+      "description": "Toggle Curtains"
+    },
+    "toggle-cinematic": {
+      "suggested_key": {
+        "default": "Alt+Shift+C"
+      },
+      "description": "Toggle Full Screen Mode"
+    }
+  }
+}

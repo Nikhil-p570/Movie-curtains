@@ -1,0 +1,151 @@
+/* Movie Curtain Styles */
+
+.movie-curtain-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none; /* Allow clicks through to the page by default */
+    z-index: 2147483647; /* Maximum z-index */
+}
+
+.movie-curtain {
+    position: fixed;
+    background: #000;
+    pointer-events: auto; /* Allow interactions with the curtain itself */
+    display: none; /* Hidden by default */
+}
+
+.movie-curtain.active {
+    display: block;
+}
+
+/* Specific Curtains */
+#movie-curtain-top {
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100px;
+    border-bottom: 2px solid #333;
+}
+
+#movie-curtain-bottom {
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100px;
+    border-top: 2px solid #333;
+}
+
+#movie-curtain-left {
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 0px;
+    border-right: 2px solid #333;
+}
+
+#movie-curtain-right {
+    top: 0;
+    right: 0;
+    height: 100%;
+    width: 0px;
+    border-left: 2px solid #333;
+}
+
+/* Drag Handles */
+.curtain-handle {
+    position: absolute;
+    background: transparent;
+    transition: background 0.2s;
+}
+
+.curtain-handle:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+#movie-curtain-top .curtain-handle {
+    bottom: -5px;
+    left: 0;
+    width: 100%;
+    height: 10px;
+    cursor: ns-resize;
+}
+
+#movie-curtain-bottom .curtain-handle {
+    top: -5px;
+    left: 0;
+    width: 100%;
+    height: 10px;
+    cursor: ns-resize;
+}
+
+#movie-curtain-left .curtain-handle {
+    right: -5px;
+    top: 0;
+    width: 10px;
+    height: 100%;
+    cursor: ew-resize;
+}
+
+#movie-curtain-right .curtain-handle {
+    left: -5px;
+    top: 0;
+    width: 10px;
+    height: 100%;
+    cursor: ew-resize;
+}
+
+/* Visual Indicator for Handle */
+.handle-indicator {
+    position: absolute;
+    background: #444;
+    border-radius: 2px;
+}
+
+#movie-curtain-top .handle-indicator, #movie-curtain-bottom .handle-indicator {
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 4px;
+}
+
+#movie-curtain-top .handle-indicator { bottom: -2px; }
+#movie-curtain-bottom .handle-indicator { top: -2px; }
+
+#movie-curtain-left .handle-indicator, #movie-curtain-right .handle-indicator {
+    top: 50%;
+    transform: translateY(-50%);
+    width: 4px;
+    height: 40px;
+}
+
+#movie-curtain-left .handle-indicator { right: -2px; }
+#movie-curtain-right .handle-indicator { left: -2px; }
+
+/* Exit Cinematic Button */
+.movie-curtain-exit {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: rgba(0, 0, 0, 0.7);
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 20px;
+    border: 1px solid #444;
+    font-family: sans-serif;
+    font-size: 12px;
+    cursor: pointer;
+    pointer-events: auto;
+    z-index: 2147483647;
+    transition: all 0.2s;
+    opacity: 0.4;
+}
+
+.movie-curtain-exit:hover {
+    opacity: 1;
+    background: #e52e71;
+    border-color: #e52e71;
+    box-shadow: 0 0 10px rgba(229, 46, 113, 0.5);
+}

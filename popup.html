@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        body {
+            width: 240px;
+            padding: 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #121212;
+            color: #ffffff;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: center;
+        }
+
+        h2 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 600;
+            background: linear-gradient(45deg, #ff8a00, #e52e71);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        p {
+            margin: 0;
+            font-size: 12px;
+            color: #888;
+            text-align: center;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: 14px;
+        }
+
+        .btn-toggle {
+            background: #e52e71;
+            color: white;
+            box-shadow: 0 4px 15px rgba(229, 46, 113, 0.3);
+        }
+
+        .btn-toggle.active {
+            background: #4caf50;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+        }
+
+        .btn-toggle:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.1);
+        }
+
+        .btn-cinematic {
+            background: linear-gradient(135deg, #6e8efb, #a777e3);
+            color: white;
+            box-shadow: 0 4px 15px rgba(110, 142, 251, 0.4);
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-cinematic svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .btn-cinematic:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.1);
+        }
+
+        .btn-cinematic.active {
+            background: #ff5252;
+            box-shadow: 0 4px 15px rgba(255, 82, 82, 0.4);
+        }
+
+        .btn-reset {
+            background: transparent;
+            color: #888;
+            border: 1px solid #444;
+            padding: 8px;
+            font-size: 12px;
+        }
+
+        .btn-feedback {
+            background: rgba(255, 138, 0, 0.1);
+            color: #ff8a00;
+            border: 1px solid rgba(255, 138, 0, 0.3);
+            margin-top: 5px;
+            font-size: 13px;
+        }
+
+        .btn-feedback:hover {
+            background: rgba(255, 138, 0, 0.2);
+            border-color: #ff8a00;
+        }
+
+        .shortcut {
+            font-family: monospace;
+            background: #333;
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #ccc;
+        }
+
+        .footer {
+            font-size: 10px;
+        }
+
+        .signature {
+            font-size: 9px;
+            color: #555;
+            text-align: center;
+            margin-top: -10px;
+            margin-bottom: -10px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>Movie Curtain</h2>
+        <p>Focus on your movie, mask the clutter.</p>
+
+        <button id="cinematicBtn" class="btn btn-cinematic">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+            </svg>
+            Full Screen Mode
+        </button>
+        <button id="toggleBtn" class="btn btn-toggle">Enable Curtains</button>
+        <button id="resetBtn" class="btn btn-reset">Reset Positions</button>
+        <button id="feedbackBtn" class="btn btn-feedback">Submit Feedback</button>
+
+        <div class="signature">Crafted by Nikhil Pabbisetti</div>
+
+        <div class="footer">
+            Press <span class="shortcut">Alt + C</span> to toggle
+        </div>
+    </div>
+    <script src="popup.js"></script>
+</body>
+
+</html>
