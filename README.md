@@ -2,7 +2,6 @@
 
 **Movie Curtain** is a distraction-reducing browser extension designed for movie lovers and multitaskers. It allows you to overlay resizable black "curtains" on any webpage, masking browser UI, sidebars, and chat windows so you can focus entirely on the video content.
 
-![Screenshot Placeholder](https://via.placeholder.com/800x450?text=Movie+Curtain+Demo)
 
 ## 🌟 Features
 
